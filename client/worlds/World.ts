@@ -31,7 +31,7 @@ export interface World {
   init(ctx: WorldContext): void;
   /** Called every frame with the smoothed orientation. */
   update(q: Quat, dt: number, params: WorldParams): void;
-  /** Optional: draw on top of the post-processed frame (e.g. an inset). */
+  /** Optional: draw on top of the post-processed frame (e.g. an inset). Sizes in CSS pixels. */
   renderOverlay?(renderer: THREE.WebGLRenderer, width: number, height: number): void;
   /** Optional debug lines for the overlay. */
   debugInfo?(): string[];

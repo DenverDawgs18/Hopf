@@ -116,7 +116,11 @@ export class Inset {
     if (this.dots.instanceColor) this.dots.instanceColor.needsUpdate = true;
   }
 
+  private savedViewport = new THREE.Vector4();
+
+  /** width/height are CSS pixels (three.js scales viewports by pixel ratio itself). */
   render(renderer: THREE.WebGLRenderer, width: number, height: number) {
+    renderer.getViewport(this.savedViewport);
     const size = Math.round(Math.min(220, Math.max(130, Math.min(width, height) * 0.22)));
     const margin = 18;
     renderer.autoClear = false;
@@ -128,7 +132,7 @@ export class Inset {
     this.camera.updateProjectionMatrix();
     renderer.render(this.scene, this.camera);
     renderer.setScissorTest(false);
-    renderer.setViewport(0, 0, width, height);
+    renderer.setViewport(this.savedViewport);
     renderer.autoClear = true;
   }
 

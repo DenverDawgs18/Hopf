@@ -308,7 +308,7 @@ function frame(now: number) {
   bloom.strength = BLOOM + flash * 0.6;
 
   composer.render(dt);
-  world.renderOverlay?.(renderer, renderer.domElement.width, renderer.domElement.height);
+  world.renderOverlay?.(renderer, window.innerWidth, window.innerHeight);
 
   if (debugOn && Math.floor(now / 250) !== Math.floor((now - dt * 1000) / 250)) renderDebug(q);
   requestAnimationFrame(frame);
