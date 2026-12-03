@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05060a" />
+    <title>Hopf Window</title>
+    <link rel="stylesheet" href="./common.css" />
+    <link rel="stylesheet" href="./display/display.css" />
+  </head>
+  <body>
+    <canvas id="gl"></canvas>
+
+    <header class="title">
+      <h1>Hopf Window</h1>
+      <p id="caption">Your phone's rotation is a point on the 3-sphere.</p>
+    </header>
+
+    <div class="pill status" id="status"><span class="dot warn"></span><span class="label">Starting…</span></div>
+
+    <aside class="qr" id="qr">
+      <a id="qrLink" target="_blank" rel="noopener" title="Open the controller in a new tab (drag mode)">
+        <img id="qrImg" alt="QR code linking to the phone controller" width="148" height="148" />
+      </a>
+      <div class="qr-text">
+        <div><b>Scan to control</b> · room <span id="roomCode">----</span></div>
+        <div class="qr-url" id="qrUrl"></div>
+        <div class="qr-warn hidden" id="qrWarn">Phones need HTTPS for motion sensors. Run <code>npm run tunnel</code>.</div>
+      </div>
+    </aside>
+
+    <pre class="debug hidden" id="debug"></pre>
+    <div class="hint" id="hint">D debug · drag to rotate · F fullscreen</div>
+    <script type="module" src="./display/main.ts"></script>
+  </body>
+</html>

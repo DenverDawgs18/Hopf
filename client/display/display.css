@@ -1,0 +1,62 @@
+html, body { overflow: hidden; }
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: grab; touch-action: none; }
+#gl:active { cursor: grabbing; }
+.title { position: fixed; top: 22px; left: 26px; pointer-events: none; }
+.title h1 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: 0.04em; }
+.title p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.status { position: fixed; top: 20px; right: 22px; }
+.hidden { display: none !important; }
+
+.qr {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transform-origin: bottom right;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.45s ease;
+  max-width: min(420px, calc(100vw - 44px));
+}
+.qr.away { transform: scale(0.25); opacity: 0; pointer-events: none; }
+.qr img { display: block; border-radius: 8px; image-rendering: pixelated; background: #05060a; }
+.qr-text { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.qr-text b { color: var(--fg); }
+#roomCode { color: var(--fg); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.12em; }
+.qr-url { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; word-break: break-all; opacity: 0.75; }
+.qr-warn { color: var(--warn); }
+.qr-warn code { color: var(--fg); }
+
+.debug {
+  position: fixed;
+  top: 84px;
+  left: 26px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(5, 6, 10, 0.75);
+  border: 1px solid var(--border);
+  color: #b9c3e6;
+  font: 11.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  white-space: pre;
+}
+.hint {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 1s;
+}
+.hint.gone { opacity: 0; }

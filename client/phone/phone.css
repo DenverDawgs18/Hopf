@@ -1,0 +1,49 @@
+html, body { overscroll-behavior: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: max(16px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  background: radial-gradient(120% 80% at 50% 0%, #121a33 0%, var(--bg) 60%);
+}
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { font-weight: 650; letter-spacing: 0.02em; }
+.screen { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.hidden { display: none !important; }
+.lead { font-size: 18px; color: var(--fg); text-align: center; margin: 0 8px; }
+.note, .hint { color: var(--muted); font-size: 13px; text-align: center; margin: 0; }
+.note.warn { color: var(--warn); }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.primary {
+  border: 0;
+  border-radius: 20px;
+  padding: 22px;
+  font-size: 22px;
+  font-weight: 650;
+  color: #071019;
+  background: linear-gradient(135deg, #8fd3ff, #b69cff);
+  box-shadow: 0 10px 40px rgba(124, 196, 255, 0.25);
+  transition: transform 0.08s ease;
+}
+.primary:active { transform: scale(0.97); }
+.primary.big { padding: 34px; font-size: 24px; }
+.group { display: flex; flex-direction: column; gap: 10px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 4px; }
+.seg button { border: 0; background: transparent; padding: 12px; border-radius: 10px; color: var(--muted); font-weight: 600; }
+.seg button.on { background: rgba(124, 196, 255, 0.18); color: var(--fg); }
+.slider span { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
+.slider b { color: var(--fg); font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--accent); height: 32px; }
+.readout { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.readout.small { font-size: 11px; opacity: 0.7; }
+.pad {
+  height: 200px;
+  border-radius: 20px;
+  border: 1px dashed rgba(124, 196, 255, 0.4);
+  background: rgba(124, 196, 255, 0.05);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+}
+.pad-hint { color: var(--muted); text-align: center; font-size: 14px; pointer-events: none; }
