@@ -1,0 +1,38 @@
+{
+  "name": "hopf-window",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Phone-as-controller 3D visualization of the Hopf fibration",
+  "scripts": {
+    "dev": "tsx server/index.ts --dev",
+    "build": "vite build",
+    "start": "tsx server/index.ts",
+    "tunnel": "vite build && tsx server/tunnel.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "sim": "tsx server/sim.ts",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cloudflared": "^0.9.0",
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0",
+    "tsx": "^4.23.15",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/qrcode": "^1.5.6",
+    "@types/three": "^0.187.0",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
