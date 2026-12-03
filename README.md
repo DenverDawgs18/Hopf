@@ -55,6 +55,21 @@ The QR code always uses the public tunnel URL when one exists (the server expose
 `/api/config`), so it works even if you opened the display at `http://localhost:5173`.
 You can also set it yourself: `PUBLIC_URL=https://… npm start`.
 
+## Deploy to Fly.io
+
+A permanent HTTPS URL, so no tunnel is needed: open `https://hopf-window-4b48fa.fly.dev` on the laptop and scan the QR.
+The repo has a `Dockerfile` and `fly.toml` (app `hopf-window-4b48fa`, region `iad`).
+
+```bash
+fly deploy --ha=false
+```
+
+`--ha=false` matters: rooms live in the server's memory, so the app must run exactly **one** machine
+(the phone and the display have to land on the same one). `fly.toml` keeps that machine always on
+(`auto_stop_machines = "off"`) so WebSockets are never cut mid-demo. To move it closer to you,
+change `primary_region` (e.g. `lhr`, `fra`, `sjc`, `nrt`) and redeploy; latency to the region is
+most of the phone→display latency.
+
 ## Controls
 
 **Phone**
